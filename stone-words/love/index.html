@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>石头的话 · 口令验证</title><meta name="description" content="石头的话 · 加密篇章。"><link rel="canonical" href="https://htyst.github.io/stone-words/love/"><link rel="stylesheet" href="/assets/css/stone-words.css"><script>(function(){try{if(sessionStorage.getItem('stonespace_sw_auth_v1')||localStorage.getItem('stonespace_sw_auth_v1')){document.documentElement.setAttribute('data-sw-checking','1');}}catch(e){}})();</script></head><body id="top"><div class="progress" aria-hidden="true"></div><nav class="topbar" aria-label="面包屑导航"><a class="logo" href="/">Stonespace.</a><div class="topbar-right"><div class="crumb"><a href="/">首页</a> / 石头的话</div><button type="button" class="lock-out-btn" data-sw-lock hidden>重新锁定</button></div></nav><div class="banner"><img src="/assets/images/journal/banner.webp?v=2" alt="暖红落日映照海岸" width="1904" height="372"></div><main class="shell"><img class="cover" src="/assets/images/journal/cover.webp?v=2" alt="落日画作封面" width="116" height="116"><div id="sw-protected-root"><div class="eyebrow">石头的话 · A personal journal</div><h1>The Treasured Tapestry of My Soul</h1><div class="lead"><span>斜晖入梦，敬我挚爱的所有——此刻酡红的暮色，是破晓前最炽热的心跳。</span></div><section class="gate-section" aria-label="口令认证"><div class="gate-head"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><h2 class="gate-title">私人志 · 请输入口令解锁</h2></div><p class="gate-desc">《石头的话》六个篇章经 AES-256 静态加密保护。输入口令后在你的浏览器本地解密，通过一次验证即可畅读全部目录与章节。</p><form class="gate-form" id="sw-gate-form" autocomplete="off"><div class="gate-input-wrap"><input class="gate-input" id="sw-password" type="password" placeholder="输入访问口令" required autocomplete="current-password" aria-label="访问口令"><button type="button" class="gate-toggle" id="sw-toggle-pwd" aria-label="显示或隐藏口令">显示</button></div><button type="submit" class="gate-btn" id="sw-submit">解锁阅读</button></form><div class="gate-options"><label class="gate-remember"><input type="checkbox" id="sw-remember" checked><span>在此设备记住口令（下次自动进入）</span></label><span class="gate-tech">AES-256-GCM · 本地解密</span></div><p class="gate-error" id="sw-error" role="alert" aria-live="polite"></p></section></div><footer class="journal-footer"><a href="/stone-words/">石头的话</a><span>把值得留下的，慢慢写下来。</span></footer><footer class="copyright-footer">© 2026 stone. All rights reserved. 未经许可禁止转载/复制。</footer></main><script>function progress(){var max=document.documentElement.scrollHeight-innerHeight;var el=document.querySelector('.progress');if(el)el.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%'}window.__swProgress=progress;addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);progress();</script><script id="sw-payload" type="application/json">{"v":1,"iter":600000,"salt":"eC1uju8+FYDfXOxmdoUruw==","iv":"wLM+vFa0UE7+CUg1","ct":"LCo0xqEpnr/3gtX2771hSrKSMkPSwdsv0lMNEUvNJfwYdzjTheylJYopMRMly2Et9Mm/FRjkzJyFjckbIWJweNDrXObQ+NIm+jsH1p/JOCPeiCHqwNNe/O/Z/d9MOQXkDwnZ9xUrTldhtciq3WU8JZXwG1Lvv/3kFN9Ue76ANNr5OfGsYngjsrUPpML+hYl1pb64yXnJMm+yt/a9ZfBSTPCnQIOk4+Mi7yIbkKrkj1wloHQa/6+15t2dKAPLDcFAUKel/KSvv9xTUE3FeDLT1onzsKsIp0iz3YQ2Erzv5vPZ6FLqnqwOWoC9A9OaI7EkUOzakxxDa1SFQdqungAiqQapnWgWGklHs2tP7wHNa3K4kWI3WtZIKOKgrvUpMK31FFLU8qmYTzhHdOaPb8o9RswliaRAnXbKwazeI4Na4sfrOo4NSybdcA2lVfMQdCYrjXmyvqzj8IbPlav7rqcu/dUT0vtAjNehk9uXC3zHHtmQUS9NB4DpbBqX9MzcGrtV3ijK9Jzzuc6vTZJfgm4d7J3CRWMHRxu2hb5s8PdpFC7GYABq+xxkx+qCQoOOGdZc/zG295G6ix9P11RP0gruVUJD7szjT/VxUNl/frcrEkjyzevi8PYhBEYt3PcZgDcLuVxeveFJqBbDVaf1y/ufljX2NEjiNCBijRGN/OKOqiFPAfp1M7DvKGEMloUOPjTLW+7JYtu+gJlUsFLBxBijIEJPtS9Fr5vIey4RipQ1PX8jPjVBvBQQW1L3nPs2NbN/54gYBqPGS70PeF56N7IN+/cWeDbUoANIQWlojiK8h10OOCn5OdTwyDavXpN/mIl3TFcIS6tLxSFchdHODy/3/PvExDQmf1L6Jz6h+MspK3oqgJqXudPkIlGK8y124XOzKFQ4/3cV7bYKLlwhoGr8uXB2qhTO2DR7t4o+3tRHqN/9aA3AgJXjfTtbp36y35FHVePH5J/2INTynEw4ypiGzT5xb+uK0e3jBLKxrZ+clkBrZ+CPa7JEAl+rEjha3wHwf9fDZhgumomJ5If+dp+UoUnt2UpzKk1Yv8XPAKbAku0i3Ryz+BankPFhXBiMZKexIVgShEUXHmYDKLEnYZ6FTbkzE0BiGi5hvxKTllQv4PNmJfLTqMyyutI+rvMLW93LcoNNPJTxQPYUJugTR+03uor2RjtrdOfXwPcYQIb5QxikERhsHuCeTqN0AcvLcm6Q5Jo+BXwyphiFoG2OfFIgoU2+94ji7/JVQUj+AfQHXfCQpWVRaLthHvpFKT3vHGezDer7g/RNgkwFQNM3Yknn6poTjG5IQAzfWGswl8VAIXkHIOzMv1qaApDBLxCV9/VgH2tVtlBLwiqqeeVIvzSyvoGo1KBrwOKljbP6vvtyZotIrXaRhfD5O5Hd7Qdc4w20+cZQ3wZXMWrgP7PjAe+ifmIV1YW/92P6WrsXHmBRqFS0DuFoKpvT2M0paUYJkNJVGqx3NeKiRKlSsTqhT1q7RrTNkeqEKgvBjwwZlJAr3hSkEZxmSGluwujrWEoRcf9acb+iYUnD5KSrInhSqgpeEhMsES0K1yFJlRZTVQinqrTyPhiX9nyMtMDLs9tZMNQj0h8mjnoMVkrcAvEvRK/C4wlF4GRgxi0i3A6tvbeJaUDTDoBLnalxYLQVldKPlapLNgElureW/IkUuc1iFZSGX4ai/MhZxOtEbI2FWzGQ+i4jxC1oxuvGLRYs9TDytRs413zOxkNK7t4+4TswOg2OJ7ip2W4mjA=="}</script><script>(function(){
+  var STORAGE_KEY='stonespace_sw_auth_v1';
+  var payloadEl=document.getElementById('sw-payload');
+  if(!payloadEl)return;
+  var payload=JSON.parse(payloadEl.textContent);
+  var root=document.getElementById('sw-protected-root');
+  var form=document.getElementById('sw-gate-form');
+  var input=document.getElementById('sw-password');
+  var submitBtn=document.getElementById('sw-submit');
+  var toggleBtn=document.getElementById('sw-toggle-pwd');
+  var rememberEl=document.getElementById('sw-remember');
+  var errorEl=document.getElementById('sw-error');
+  var lockBtn=document.querySelector('[data-sw-lock]');
+
+  function b64ToBytes(b64){
+    var bin=atob(b64),out=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);
+    return out;
+  }
+  function bytesToB64(bytes){
+    var s='';
+    for(var i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes[i]);
+    return btoa(s);
+  }
+  function clearStored(){
+    try{sessionStorage.removeItem(STORAGE_KEY);}catch(e){}
+    try{localStorage.removeItem(STORAGE_KEY);}catch(e){}
+  }
+  function saveKey(rawKeyB64,persist){
+    var record=JSON.stringify({salt:payload.salt,key:rawKeyB64});
+    try{sessionStorage.setItem(STORAGE_KEY,record);}catch(e){}
+    try{
+      if(persist)localStorage.setItem(STORAGE_KEY,record);
+      else localStorage.removeItem(STORAGE_KEY);
+    }catch(e){}
+  }
+  function readStoredKey(){
+    var raw=null;
+    try{raw=sessionStorage.getItem(STORAGE_KEY);}catch(e){}
+    if(!raw){try{raw=localStorage.getItem(STORAGE_KEY);}catch(e){}}
+    if(!raw)return null;
+    try{
+      var parsed=JSON.parse(raw);
+      if(parsed&&parsed.salt===payload.salt&&typeof parsed.key==='string')return parsed.key;
+    }catch(e){}
+    clearStored();
+    return null;
+  }
+  async function decryptWithCryptoKey(aesKey){
+    var iv=b64ToBytes(payload.iv);
+    var ct=b64ToBytes(payload.ct);
+    var plainBuf=await crypto.subtle.decrypt({name:'AES-GCM',iv:iv},aesKey,ct);
+    return JSON.parse(new TextDecoder().decode(plainBuf));
+  }
+  async function deriveFromPassword(password){
+    var enc=new TextEncoder();
+    var baseKey=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);
+    return crypto.subtle.deriveKey(
+      {name:'PBKDF2',salt:b64ToBytes(payload.salt),iterations:payload.iter,hash:'SHA-256'},
+      baseKey,
+      {name:'AES-GCM',length:256},
+      true,
+      ['decrypt']
+    );
+  }
+  function applyDecrypted(data){
+    if(data.title)document.title=data.title;
+    var crumb=document.querySelector('.crumb');
+    if(crumb&&data.crumbHtml)crumb.innerHTML=data.crumbHtml;
+    var cover=document.querySelector('img.cover');
+    if(cover&&data.coverSrc){
+      cover.setAttribute('src',data.coverSrc);
+      if(data.coverAlt)cover.setAttribute('alt',data.coverAlt);
+    }
+    if(root&&typeof data.bodyHtml==='string'){
+      root.outerHTML=data.bodyHtml;
+    }
+    if(lockBtn){
+      lockBtn.hidden=false;
+      lockBtn.addEventListener('click',function(){
+        clearStored();
+        location.reload();
+      });
+    }
+    document.documentElement.removeAttribute('data-sw-checking');
+    if(typeof window.__swProgress==='function')window.__swProgress();
+  }
+
+  if(toggleBtn&&input){
+    toggleBtn.addEventListener('click',function(){
+      var show=input.type==='password';
+      input.type=show?'text':'password';
+      toggleBtn.textContent=show?'隐藏':'显示';
+      input.focus();
+    });
+  }
+
+  if(!window.crypto||!window.crypto.subtle){
+    document.documentElement.removeAttribute('data-sw-checking');
+    if(errorEl)errorEl.textContent='当前访问协议不支持浏览器本地解密，请通过 HTTPS 或 localhost 访问。';
+    if(submitBtn)submitBtn.disabled=true;
+    return;
+  }
+
+  (async function tryAutoUnlock(){
+    var cachedKeyB64=readStoredKey();
+    if(!cachedKeyB64){
+      document.documentElement.removeAttribute('data-sw-checking');
+      return;
+    }
+    try{
+      var aesKey=await crypto.subtle.importKey('raw',b64ToBytes(cachedKeyB64),{name:'AES-GCM'},false,['decrypt']);
+      var data=await decryptWithCryptoKey(aesKey);
+      applyDecrypted(data);
+    }catch(e){
+      clearStored();
+      document.documentElement.removeAttribute('data-sw-checking');
+    }
+  })();
+
+  if(form){
+    form.addEventListener('submit',async function(ev){
+      ev.preventDefault();
+      var pwd=(input.value||'').trim();
+      if(!pwd)return;
+      errorEl.textContent='';
+      submitBtn.disabled=true;
+      submitBtn.textContent='解密中…';
+      try{
+        var aesKey=await deriveFromPassword(pwd);
+        var data=await decryptWithCryptoKey(aesKey);
+        var raw=new Uint8Array(await crypto.subtle.exportKey('raw',aesKey));
+        saveKey(bytesToB64(raw),!!(rememberEl&&rememberEl.checked));
+        applyDecrypted(data);
+      }catch(e){
+        errorEl.textContent='口令不正确，请重试。';
+        submitBtn.disabled=false;
+        submitBtn.textContent='解锁阅读';
+        input.focus();
+        input.select();
+      }
+    });
+  }
+})();</script></body></html>

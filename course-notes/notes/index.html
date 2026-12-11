@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>笔记库 · 石头知识库 · Stonespace</title>
+  <meta name="description" content="按关键字检索、按分类筛选、卡片或列表切换，并支持一键导出 Markdown 汇总。">
+  <link rel="canonical" href="https://htyst.github.io/course-notes/notes/">
+  <link rel="stylesheet" href="/assets/css/course-kb.css">
+</head>
+<body id="top">
+  <header class="kb-header">
+  <nav class="kb-nav" aria-label="知识库导航">
+    <a class="kb-brand" href="/course-notes/">
+      <span class="kb-seal" aria-hidden="true">石</span>
+      <span class="kb-brand-text">
+        <span class="kb-brand-zh">石头知识库</span>
+        <span class="kb-brand-en">STONE KB</span>
+      </span>
+    </a>
+    <button type="button" class="kb-menu-btn" aria-label="展开导航" aria-expanded="false" onclick="var n=document.getElementById('kb-nav-links');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);">☰</button>
+    <div class="kb-links" id="kb-nav-links">
+      <a href="/">返回个人主页 ↗</a>
+      <a href="/course-notes/" >首页</a>
+      <a href="/course-notes/guide/" >迁移指南</a>
+      <a href="https://stone-course-notes.adored-wood-6333.chatgpt.site/import" target="_blank" rel="noopener">导入工作台 ↗</a>
+      <a href="/course-notes/notes/" class="active">笔记库</a>
+      <a class="kb-nav-cta" href="https://stone-course-notes.adored-wood-6333.chatgpt.site/signin-with-chatgpt?return_to=%2Fimport" target="_blank" rel="noopener">管理登录</a>
+    </div>
+  </nav>
+</header>
+
+
+  <main class="kb-wrap">
+    <div class="kb-page-head">
+      <div class="kb-eyebrow">NOTES LIBRARY</div>
+      <h1>笔记库</h1>
+      <p>支持标题、摘要与标签实时模糊检索，支持卡片 / 列表切换，并可将当前可见条目一键导出为 Markdown。</p>
+    </div>
+
+    <div class="kb-toolbar">
+      <input type="search" id="kb-search" class="kb-search-box" placeholder="搜索课程、主题、关键词（如：C语言、算法、PDF、AI4Science）…" aria-label="检索笔记">
+      <div class="kb-controls">
+        <select id="kb-sort" class="kb-select" aria-label="排序方式">
+          <option value="date-desc">最新入库</option>
+          <option value="date-asc">最早入库</option>
+          <option value="title-asc">按标题排序</option>
+        </select>
+        <button type="button" id="kb-view-grid" class="kb-ctrl-btn active">卡片</button>
+        <button type="button" id="kb-view-list" class="kb-ctrl-btn">列表</button>
+        <button type="button" id="kb-export" class="kb-ctrl-btn">导出可见笔记 .md ↓</button>
+      </div>
+    </div>
+
+    <div class="kb-filters" id="kb-filters" aria-label="分类筛选">
+      <button type="button" class="kb-chip active" data-cat="ALL">全部</button>
+      <button type="button" class="kb-chip" data-cat="课程资料">课程资料</button>
+      <button type="button" class="kb-chip" data-cat="专题笔记">专题笔记</button>
+      <span id="kb-count" style="margin-left:auto;font-family:var(--font-mono);font-size:12px;color:var(--muted);"></span>
+    </div>
+
+    <section class="kb-section">
+      <div class="kb-grid" id="kb-list">
+        
+        <a class="kb-card"
+           href="/course-notes/c-language/"
+           data-title="C语言"
+           data-cat="课程资料"
+           data-date="2026-10-21"
+           data-file="C语言.pdf · 16.8 MB"
+           data-desc="程序设计基础、指针与内存模型、函数与结构体等课程资料整理（PDF 原件 16.8 MB）。"
+           data-tags="C语言,PDF原件,编程基础">
+          <div class="kb-card-body">
+            <div class="kb-card-top">
+              <span class="kb-cat-tag">课程资料</span>
+              <span class="kb-card-date">2026年10月21日</span>
+            </div>
+            <h3>C语言</h3>
+            <p>程序设计基础、指针与内存模型、函数与结构体等课程资料整理（PDF 原件 16.8 MB）。</p>
+          </div>
+          <div class="kb-card-foot">
+            <span>C语言.pdf · 16.8 MB</span>
+            <span class="go">查看详情 →</span>
+          </div>
+        </a>
+        
+        <a class="kb-card"
+           href="/course-notes/data-structures/"
+           data-title="数据结构与算法"
+           data-cat="课程资料"
+           data-date="2026-10-21"
+           data-file="数据结构与算法.pdf · 87.3 MB"
+           data-desc="线性表、栈与队列、树与二叉树、图论遍历及排序查找等课程资料整理（PDF 原件 87.3 MB）。"
+           data-tags="数据结构,算法,PDF原件">
+          <div class="kb-card-body">
+            <div class="kb-card-top">
+              <span class="kb-cat-tag">课程资料</span>
+              <span class="kb-card-date">2026年10月21日</span>
+            </div>
+            <h3>数据结构与算法</h3>
+            <p>线性表、栈与队列、树与二叉树、图论遍历及排序查找等课程资料整理（PDF 原件 87.3 MB）。</p>
+          </div>
+          <div class="kb-card-foot">
+            <span>数据结构与算法.pdf · 87.3 MB</span>
+            <span class="go">查看详情 →</span>
+          </div>
+        </a>
+        
+        <a class="kb-card"
+           href="/posts/mlow-transformer-proton-flux/"
+           data-title="MLOW-Transformer：高能质子通量预测"
+           data-cat="专题笔记"
+           data-date="2026-10-28"
+           data-file="manuscript.pdf · 论文导读"
+           data-desc="空间天气中的高能质子通量预测——多变量时序建模方法、实验对比（R² = 0.9841）与论文原稿。"
+           data-tags="AI4Science,深度学习,时序预测">
+          <div class="kb-card-body">
+            <div class="kb-card-top">
+              <span class="kb-cat-tag">专题笔记</span>
+              <span class="kb-card-date">2026年10月28日</span>
+            </div>
+            <h3>MLOW-Transformer：高能质子通量预测</h3>
+            <p>空间天气中的高能质子通量预测——多变量时序建模方法、实验对比（R² = 0.9841）与论文原稿。</p>
+          </div>
+          <div class="kb-card-foot">
+            <span>manuscript.pdf · 论文导读</span>
+            <span class="go">查看详情 →</span>
+          </div>
+        </a>
+        
+        <a class="kb-card"
+           href="/2025/03/03/heart.html"
+           data-title="C 语言图形实践：Blush Pink Heartbeat"
+           data-cat="专题笔记"
+           data-date="2025-03-03"
+           data-file="EasyX C 源码解析 · Markdown"
+           data-desc="基于 EasyX 的动态心跳可视化程序，记录从数学参数方程到 C 语言实现的完整代码解析。"
+           data-tags="C语言,EasyX,图形实践">
+          <div class="kb-card-body">
+            <div class="kb-card-top">
+              <span class="kb-cat-tag">专题笔记</span>
+              <span class="kb-card-date">2025年03月03日</span>
+            </div>
+            <h3>C 语言图形实践：Blush Pink Heartbeat</h3>
+            <p>基于 EasyX 的动态心跳可视化程序，记录从数学参数方程到 C 语言实现的完整代码解析。</p>
+          </div>
+          <div class="kb-card-foot">
+            <span>EasyX C 源码解析 · Markdown</span>
+            <span class="go">查看详情 →</span>
+          </div>
+        </a>
+        
+      </div>
+      <div class="kb-empty" id="kb-empty" hidden>没有匹配当前条件的笔记，可以换个关键词试试。</div>
+    </section>
+  </main>
+
+  <footer class="kb-footer">
+  <div class="kb-wrap">
+    <div class="kb-foot-grid">
+      <div>
+        <div class="kb-foot-quote">笔记的价值，在于被再次打开。</div>
+        <div class="kb-badges">
+          <span>本地优先</span>
+          <span>Markdown 归档</span>
+          <span>可全文检索</span>
+          <span>可再导出</span>
+        </div>
+      </div>
+      <div class="kb-foot-col">
+        <h4>迁移指南</h4>
+        <a href="/course-notes/guide/">完整迁移手册</a>
+        <a href="/course-notes/guide/#routes">六条迁移路线对比</a>
+        <a href="/course-notes/guide/#markdown">Markdown 清洗规范</a>
+        <a href="/course-notes/guide/#privacy">隐私与公开边界</a>
+      </div>
+      <div class="kb-foot-col">
+        <h4>工具与入口</h4>
+        <a href="/course-notes/notes/">浏览全部笔记库</a>
+        <a href="https://stone-course-notes.adored-wood-6333.chatgpt.site/import" target="_blank" rel="noopener">原在线导入工作台 ↗</a>
+        <a href="/stone-words/">石头的话（加密志）</a>
+        <a href="/">← 返回 Stonespace 首页</a>
+      </div>
+    </div>
+    <div class="kb-foot-bottom">
+      <span>© 2026 侯廷一 · Stonespace · 石头知识库</span>
+      <span>正文统一归档为 Markdown 与课程 PDF 原件</span>
+    </div>
+  </div>
+</footer>
+
+
+  <script>
+    (function () {
+      var listEl = document.getElementById('kb-list');
+      var cards = Array.prototype.slice.call(listEl.querySelectorAll('.kb-card'));
+      var searchEl = document.getElementById('kb-search');
+      var sortEl = document.getElementById('kb-sort');
+      var countEl = document.getElementById('kb-count');
+      var emptyEl = document.getElementById('kb-empty');
+      var chips = Array.prototype.slice.call(document.querySelectorAll('#kb-filters .kb-chip'));
+      var btnGrid = document.getElementById('kb-view-grid');
+      var btnList = document.getElementById('kb-view-list');
+      var btnExport = document.getElementById('kb-export');
+      var currentCat = 'ALL';
+
+      function render() {
+        var q = (searchEl.value || '').trim().toLowerCase();
+        var mode = sortEl.value;
+        var visible = cards.filter(function (c) {
+          var catOk = currentCat === 'ALL' || c.dataset.cat === currentCat;
+          var hay = (c.dataset.title + ' ' + c.dataset.cat + ' ' + c.dataset.desc + ' ' + c.dataset.tags + ' ' + c.dataset.file).toLowerCase();
+          return catOk && (!q || hay.indexOf(q) !== -1);
+        });
+
+        visible.sort(function (a, b) {
+          if (mode === 'date-asc') return a.dataset.date.localeCompare(b.dataset.date);
+          if (mode === 'title-asc') return a.dataset.title.localeCompare(b.dataset.title, 'zh-CN');
+          return b.dataset.date.localeCompare(a.dataset.date);
+        });
+
+        cards.forEach(function (c) { c.hidden = true; });
+        visible.forEach(function (c) { c.hidden = false; listEl.appendChild(c); });
+
+        countEl.textContent = '共显示 ' + visible.length + ' / ' + cards.length + ' 条';
+        emptyEl.hidden = visible.length > 0;
+      }
+
+      searchEl.addEventListener('input', render);
+      sortEl.addEventListener('change', render);
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          currentCat = chip.dataset.cat;
+          chips.forEach(function (x) { x.classList.toggle('active', x === chip); });
+          render();
+        });
+      });
+      btnGrid.addEventListener('click', function () {
+        listEl.classList.remove('is-list');
+        btnGrid.classList.add('active');
+        btnList.classList.remove('active');
+      });
+      btnList.addEventListener('click', function () {
+        listEl.classList.add('is-list');
+        btnList.classList.add('active');
+        btnGrid.classList.remove('active');
+      });
+      btnExport.addEventListener('click', function () {
+        var visible = cards.filter(function (c) { return !c.hidden; });
+        var lines = ['# 石头知识库导出目录', '', '> 导出时间：' + new Date().toISOString().slice(0, 10), ''];
+        visible.forEach(function (c) {
+          lines.push('## ' + c.dataset.title);
+          lines.push('- 分类：' + c.dataset.cat + ' | 日期：' + c.dataset.date + ' | 载体：' + c.dataset.file);
+          lines.push('- 链接：' + c.href);
+          lines.push('- 摘要：' + c.dataset.desc);
+          lines.push('');
+        });
+        var blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'stone-kb-notes.md';
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

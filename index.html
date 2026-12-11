@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>侯廷一 · Stonespace</title>
+<meta name="description" content="数学、代码与日落之间。侯廷一的学习笔记与个人空间。">
+<link rel="canonical" href="https://htyst.github.io/">
+<style>
+:root{--paper:#faf9f6;--ink:#253744;--muted:#65737b;--line:#dfe3df;--orange:#b45336;--blue:#e9f0f2}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid var(--orange);outline-offset:6px}a:hover{color:var(--orange)}.wrap{width:min(1120px,calc(100% - 48px));margin:auto}.skip{position:absolute;top:-100px;background:white;padding:12px}.skip:focus{top:12px;z-index:10}header{border-bottom:1px solid var(--line)}nav{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font:600 23px Georgia,serif;letter-spacing:-1px}.brand span{color:var(--orange)}.navlinks{display:flex;gap:28px;font-size:14px}.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center;padding:82px 0 76px}.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--orange);font-weight:650}h1{font-size:clamp(40px,5vw,64px);line-height:1.2;font-weight:550;letter-spacing:-2px;margin:22px 0}h1 span{display:block;font:italic 42px/1.4 Georgia,serif;color:var(--orange);letter-spacing:-1px}.intro{max-width:450px;color:var(--muted);margin:24px 0 30px}.button{display:inline-flex;align-items:center;gap:28px;background:var(--ink);color:white;padding:12px 22px;border-radius:5px;font-size:14px}.button:hover{background:var(--orange);color:white}.sub-link{margin-left:24px;font-size:14px}.landscape{height:390px;position:relative;border-radius:160px 160px 10px 10px;overflow:hidden;background:linear-gradient(#cfdee7 0%,#ecd3c5 47%,#f5c596 65%,#b7c9cb 66%,#809fa9 100%)}.sun{position:absolute;width:126px;height:126px;border-radius:50%;background:#ffe6bd;top:125px;left:calc(50% - 63px);box-shadow:0 0 70px #ffdfac}.hill{position:absolute;width:150%;height:190px;left:-20%;bottom:-80px;border-radius:50%;background:#3e6876;transform:rotate(-12deg)}.hill.back{bottom:-24px;left:15%;background:#668b92;transform:rotate(14deg)}.landscape:after{content:"";position:absolute;inset:66% 0 0;background:repeating-linear-gradient(0deg,transparent 0 14px,#ffffff16 15px 16px)}.caption{display:flex;justify-content:space-between;font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:15px}.strip{display:flex;justify-content:space-between;gap:20px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}.strip b{color:var(--ink);font-weight:500}.section{padding:66px 0 0}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:26px}h2{font-size:29px;line-height:1.4;font-weight:550;margin:8px 0 0;letter-spacing:-.5px}.small-link{font-size:13px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{border:1px solid var(--line);border-radius:9px;padding:28px;min-height:238px;background:#fffdf9;transition:transform .2s}.card:hover{transform:translateY(-4px)}.number{font:italic 26px Georgia,serif;color:var(--orange)}h3{font-size:19px;font-weight:550;margin:24px 0 12px}.card p{font-size:14px;color:var(--muted);margin:0}.tag{display:inline-block;margin-top:23px;font-size:10px;letter-spacing:1.5px;color:#546c79}.notes{border-top:1px solid var(--line)}.note{display:grid;grid-template-columns:130px 1fr 25px;gap:20px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}.note time{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.note strong{font-size:17px;font-weight:500}.note small{display:block;color:var(--muted);font-size:12px;margin-top:4px}.quote{margin:65px 0;background:var(--blue);padding:42px;border-radius:9px;display:flex;align-items:center;justify-content:space-between;gap:30px}.quote blockquote{font-size:24px;letter-spacing:1px;margin:0}.quote p{font-size:12px;color:var(--muted);margin:8px 0 0}.quote-mark{font:80px/1 Georgia,serif;color:#9bb1b8}footer{border-top:1px solid var(--line);padding:24px 0 35px;color:var(--muted);font-size:12px}.footer-row{display:flex;justify-content:space-between;gap:20px} @media(max-width:760px){.wrap{width:calc(100% - 36px)}nav{min-height:76px;flex-wrap:wrap;padding:18px 0;gap:12px}.navlinks{gap:18px;font-size:12px}.hero{grid-template-columns:1fr;padding:45px 0;gap:35px}h1 span{font-size:34px}.landscape{height:300px;border-radius:140px 140px 9px 9px}.strip{flex-wrap:wrap;font-size:12px}.cards{grid-template-columns:1fr}.card{min-height:0}.section{padding-top:45px}.note{grid-template-columns:82px 1fr 16px;gap:12px}.quote{padding:28px;margin:45px 0}.quote blockquote{font-size:20px}.footer-row{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+
+/* Dusk palette and translucent surfaces. */
+:root{--paper:#16212e;--ink:#edf1f5;--muted:#b4c0ce;--line:rgba(218,230,244,.16);--orange:#f3b18f;--blue:rgba(151,180,206,.09)}
+body{background:radial-gradient(ellipse at 88% 7%,rgba(128,100,121,.24),transparent 48%),radial-gradient(ellipse at 0% 52%,rgba(66,107,135,.21),transparent 48%),linear-gradient(145deg,#1d2c3b,#141e2b 65%,#202735);background-attachment:fixed}
+header{background:rgba(22,33,46,.75);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.brand{color:#f4f2ef}.button{background:#f0b596;color:#202c39;box-shadow:0 8px 28px rgba(0,0,0,.16)}.button:hover{background:#ffccac;color:#202c39}
+.card{background:rgba(231,239,251,.055);border:1px solid rgba(220,234,250,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 16px 40px rgba(0,0,0,.09);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.card:hover{background:rgba(231,239,251,.09);border-color:rgba(243,177,143,.45)}
+.tag{color:#b6cbdc}.quote{background:linear-gradient(115deg,rgba(175,200,224,.1),rgba(230,185,165,.06));border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.quote-mark{color:#a9bdcb}.note:hover{background:rgba(255,255,255,.035)}.landscape{border:1px solid rgba(255,255,255,.2);box-shadow:0 22px 70px rgba(0,0,0,.22);background:linear-gradient(#657d95 0%,#b5a2a6 42%,#d8a987 65%,#718c97 66%,#486676 100%)}
+.sun{background:#ffdbad;box-shadow:0 0 70px rgba(255,195,144,.5)}.hill{background:#2b4d60}.hill.back{background:#567885}.skip{background:#24384b;color:#fff}
+@supports not (backdrop-filter:blur(1px)){.card{background:#233140}.quote{background:#263443}}
+
+
+/* Ember dusk: painterly warmth on charcoal glass. */
+:root{--paper:#191a20;--ink:#f2eee9;--muted:#bcb4b3;--line:rgba(224,201,191,.15);--orange:#e5a18c;--blue:rgba(172,98,88,.09)}
+body{background:radial-gradient(ellipse at 83% 6%,rgba(138,61,58,.24),transparent 46%),radial-gradient(ellipse at 6% 55%,rgba(100,72,82,.12),transparent 45%),linear-gradient(145deg,#23222b,#17191f 62%,#221d24)}
+header{background:rgba(25,25,31,.79);border-bottom-color:rgba(235,181,155,.13)}
+.brand{font-weight:500;letter-spacing:-.8px}.brand span{color:#df9985}
+.hero{gap:56px}h1{font-weight:500;letter-spacing:-1.5px}h1 span{color:#e4a08a}
+.eyebrow{color:#d9a391;font-size:10px;letter-spacing:2.6px}
+.intro{line-height:2}.button{background:linear-gradient(125deg,#bd6d5d,#d18c73);color:#fff9f3;border:1px solid rgba(255,219,192,.22);box-shadow:0 8px 28px rgba(121,48,45,.2)}
+.button:hover{background:#dd9b7f;color:#211a1a}
+.landscape{height:410px;border-radius:115px 115px 14px 14px;background:#28242d;border:1px solid rgba(236,180,151,.23);box-shadow:0 30px 70px rgba(0,0,0,.3),0 0 80px rgba(156,67,54,.09)}
+.landscape .sun,.landscape .hill{display:none}
+.landscape:after{inset:0;background:linear-gradient(180deg,rgba(20,17,24,.04),transparent 55%,rgba(20,17,24,.26));pointer-events:none}
+.hero-art{display:block;width:100%;height:100%;object-fit:cover;object-position:45% center}
+.caption{font-size:9px;letter-spacing:1.8px;color:#b6a5a4;margin-top:18px}
+.cards{gap:22px}.card{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(183,134,123,.085),rgba(255,255,255,.025));border-color:rgba(225,188,169,.14);border-radius:12px;padding:29px;box-shadow:inset 0 1px 0 rgba(255,222,206,.04),0 12px 36px rgba(0,0,0,.1)}
+.card:before{content:"";position:absolute;width:70px;height:2px;top:0;left:28px;background:linear-gradient(90deg,#b76f5e,transparent)}
+.card:hover{background:linear-gradient(135deg,rgba(183,113,97,.13),rgba(255,255,255,.04));border-color:rgba(212,145,123,.42)}
+.number{font-size:24px;color:#d8a087}h3{letter-spacing:.5px}.tag{color:#c8b0a7;font-size:9px;letter-spacing:1.5px}
+.strip{border-color:rgba(225,188,169,.15)}.strip b{color:#d4a28b}
+.note{padding:26px 0}.note:hover{background:linear-gradient(90deg,rgba(169,83,71,.08),transparent)}
+.note strong{font-weight:450}.note time{color:#bd9f95}
+.quote{background:linear-gradient(115deg,rgba(154,80,72,.14),rgba(176,127,111,.04));border-color:rgba(220,167,139,.19);border-left:2px solid #bb7a61}
+.quote blockquote{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;font-size:25px;letter-spacing:2px;color:#e7c3ac}.quote-mark{color:#b57d68}
+footer{border-color:rgba(225,188,169,.13)}
+@media(max-width:760px){.hero{gap:32px}.landscape{height:330px;border-radius:90px 90px 12px 12px}.caption{font-size:8px;letter-spacing:1px}.quote blockquote{font-size:21px}.card{padding:26px}}
+@supports not (backdrop-filter:blur(1px)){.card{background:#29232a}.quote{background:#2b2228}}
+
+h1{max-width:620px;font-size:clamp(38px,4.7vw,60px);line-height:1.18;letter-spacing:-1.7px}.journal-entry{display:block}.journal-entry:hover h3{color:#efbb8a}@media(max-width:760px){h1{font-size:40px}}
+
+/* Colors sampled from the supplied reference; original journal layout retained. */
+:root{--paper:#0d0f19;--ink:#f2eee9;--muted:#bcb4b3;--orange:#e5a18c}
+body{position:relative;isolation:isolate;background-color:#0d0f19;background-image:radial-gradient(ellipse at 81% 24%,rgba(83,47,61,.8),transparent 38%),radial-gradient(ellipse at 48% 70%,rgba(41,34,49,.7),transparent 48%),linear-gradient(140deg,#0d0f19 10%,#151829 67%,#11111b);background-attachment:fixed}
+.reference-atmosphere{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.reference-atmosphere svg{display:block;width:100%;height:100%;min-height:650px}
+header{background:rgba(17,17,27,.8)}
+@media(max-width:760px){.reference-atmosphere svg{width:150%;margin-left:-25%}}
+
+/* More vivid indigo, violet and rose, with layout unchanged. */
+body{background-color:#0b1023;background-image:radial-gradient(ellipse at 83% 24%,rgba(130,49,91,.7),transparent 43%),radial-gradient(ellipse at 48% 70%,rgba(74,51,104,.62),transparent 52%),radial-gradient(ellipse at 8% 80%,rgba(35,57,112,.48),transparent 45%),linear-gradient(140deg,#0b1023 10%,#1c2344 67%,#1b152e)}
+.reference-atmosphere svg{filter:saturate(1.22)}
+header{background:rgba(12,15,30,.82)}
+
+/* Darker atmosphere with layered, restrained ribbons. */
+body{background-color:#080c18;background-image:radial-gradient(ellipse at 83% 24%,rgba(92,35,65,.5),transparent 43%),radial-gradient(ellipse at 48% 70%,rgba(44,30,64,.42),transparent 52%),radial-gradient(ellipse at 8% 80%,rgba(20,33,68,.35),transparent 45%),linear-gradient(140deg,#080c18 10%,#11162c 67%,#100d1d)}
+.reference-atmosphere svg{filter:saturate(1.08) brightness(.74)}
+header{background:rgba(9,11,22,.86)}
+</style>
+</head>
+<body>
+<div class="reference-atmosphere" aria-hidden="true"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="rose-silk"><stop stop-color="#953c67" stop-opacity="0"/><stop offset=".5" stop-color="#953c67" stop-opacity=".65"/><stop offset=".82" stop-color="#e66b98"/><stop offset="1" stop-color="#e66b98" stop-opacity=".45"/></linearGradient><linearGradient id="indigo-silk"><stop stop-color="#4b62b6" stop-opacity=".65"/><stop offset=".55" stop-color="#414789" stop-opacity=".6"/><stop offset="1" stop-color="#151829" stop-opacity="0"/></linearGradient><filter id="soft-silk" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="24"/></filter></defs><g fill="none" filter="url(#soft-silk)"><path d="M 700 310 C 730 680 1110 1090 1700 480" stroke="url(#rose-silk)" stroke-width="84"/><path d="M -160 710 C 240 680 420 1010 1080 1090" stroke="url(#indigo-silk)" stroke-width="78"/><path d="M 350 430 C 480 710 800 880 1120 900" stroke="url(#indigo-silk)" stroke-width="30" opacity=".65"/><path d="M 660 255 C 675 620 1090 1020 1710 420" stroke="url(#rose-silk)" stroke-width="30" opacity=".58"/><path d="M 820 315 C 900 670 1190 920 1670 550" stroke="url(#rose-silk)" stroke-width="44" opacity=".4"/><path d="M 530 450 C 740 850 1170 1130 1650 700" stroke="url(#rose-silk)" stroke-width="22" opacity=".38"/><path d="M -140 610 C 180 560 440 900 1060 1020" stroke="url(#indigo-silk)" stroke-width="34" opacity=".48"/><path d="M 180 360 C 370 650 680 830 1030 860" stroke="url(#indigo-silk)" stroke-width="22" opacity=".45"/></g></svg></div>
+<a class="skip" href="#main">跳转到正文</a>
+<header><nav class="wrap" aria-label="主导航"><a class="brand" href="/">Stone<span>space.</span></a><div class="navlinks"><a href="#explore">探索方向</a><a href="#notes">个人博客</a><a href="/about.html">关于我</a><a href="https://github.com/htyst">GitHub ↗</a></div></nav></header>
+<main id="main" class="wrap">
+<section class="hero"><div><div class="eyebrow">A personal space for curiosity</div><h1>Welcome to stone space<span>Keep exploring.</span></h1><p class="intro">喜欢在斜晖之时，静静的思考，可以是数学逻辑，可以是想法实践，可以是百态感悟，也可以是享受此刻，夕阳几何。</p><a class="button" href="#notes">阅读个人博客 <span aria-hidden="true">↗</span></a><a class="sub-link" href="/about.html">认识我 →</a></div><div><div class="landscape"><img class="hero-art" src="/assets/images/ember-coast-v1.webp" alt="深靛色海岸上，暖红晚霞与落日的金色倒影" width="1536" height="1024" fetchpriority="high" decoding="async"></div><div class="caption"><span>BETWEEN IDEAS & HORIZONS</span><span>日落之后，仍有新知</span></div></div></section>
+<div class="strip"><span><b>01</b> 课程总结</span><span><b>02</b> 实践项目</span><span><b>03</b> 石头的话</span><span>保持好奇，持续生长 ↗</span></div>
+<section id="explore" class="section"><div class="section-head"><div><div class="eyebrow">Fields of curiosity</div><h2>从好奇开始探索</h2></div><span class="small-link">学习 · 实践 · 积累</span></div><div class="cards"><a class="card journal-entry" href="/course-notes/" aria-label="进入课程总结与笔记库"><span class="number">01 /</span><h3>课程总结</h3><p>梳理概念之间的联系，留下推导、证明与理解的过程，让知识逐渐形成自己的结构。</p><span class="tag">OPEN COURSE NOTEBOOK ↗</span></a><article class="card"><span class="number">02 /</span><h3>实践项目</h3><p>从一个想法到一次实现，记录编程实践中的方法、问题与每一次小小的突破。</p><a class="tag" href="https://github.com/htyst?tab=repositories">EXPLORE ON GITHUB ↗</a></article><a class="card journal-entry" href="/stone-words/"><span class="number">03 /</span><h3>石头的话</h3><p>为生活保留一点留白。收藏值得停下来的瞬间，也记录成长途中尚未成形的想法。</p><span class="tag">OPEN MY JOURNAL ↗</span></a></div></section>
+<section id="notes" class="section"><div class="section-head"><div><div class="eyebrow">The learning journal</div><h2>个人博客</h2></div><a class="small-link" href="/archive.html">全部归档 ↗</a></div><div class="notes"><a class="note" href="/posts/mlow-transformer-proton-flux/"><time datetime="2026-10-27T16:00:00+00:00">2026.10.27</time><div><strong>MLOW-Transformer：空间天气中的高能质子通量预测</strong><small>学习记录 · 阅读全文</small></div><span aria-hidden="true">↗</span></a><a class="note" href="/2025/03/03/heart.html"><time datetime="2025-03-03T00:00:00+00:00">2025.03.03</time><div><strong>My first C project: Blush pink Heartbeat</strong><small>学习记录 · 阅读全文</small></div><span aria-hidden="true">↗</span></a><a class="note" href="/2025/03/01/Start.html"><time datetime="2025-03-01T00:00:00+00:00">2025.03.01</time><div><strong>Start</strong><small>学习记录 · 阅读全文</small></div><span aria-hidden="true">↗</span></a></div></section>
+<aside class="quote"><div><div class="eyebrow">A thought to keep</div><blockquote>石头，温柔且坚定。<br>温柔，是对世界。坚定，是对自己。</blockquote><p>内心柔软，对世界保持理解，但在价值观与节奏上，不被裹挟。</p></div><span class="quote-mark" aria-hidden="true">”</span></aside>
+</main><footer><div class="wrap footer-row"><span>© 2026 侯廷一 · Stonespace</span><span>用文字记录，用代码创造。 <a href="/feed.xml">RSS ↗</a></span></div></footer>
+</body></html>

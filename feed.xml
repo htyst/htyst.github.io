@@ -1,0 +1,503 @@
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-Hans"><generator uri="https://jekyllrb.com/" version="3.10.0">Jekyll</generator><link href="https://htyst.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://htyst.github.io/" rel="alternate" type="text/html" hreflang="zh-Hans" /><updated>2026-12-11T09:54:41+00:00</updated><id>https://htyst.github.io/feed.xml</id><title type="html">侯廷一 · Stonespace</title><subtitle>数学、代码与日落之间。侯廷一的学习笔记与个人空间。</subtitle><author><name>侯廷一</name></author><entry><title type="html">MLOW-Transformer：空间天气中的高能质子通量预测</title><link href="https://htyst.github.io/posts/mlow-transformer-proton-flux/" rel="alternate" type="text/html" title="MLOW-Transformer：空间天气中的高能质子通量预测" /><published>2026-10-27T16:00:00+00:00</published><updated>2026-10-27T16:00:00+00:00</updated><id>https://htyst.github.io/posts/mlow-transformer-proton-flux</id><content type="html" xml:base="https://htyst.github.io/posts/mlow-transformer-proton-flux/"><![CDATA[<p>将低秩频域分解与 Transformer 结合，利用过去 12 小时的多变量空间天气观测，预测未来 1 小时的高能质子通量。</p>
+
+<!--more-->
+
+<blockquote>
+  <p><strong>版本说明：</strong>本页分享论文手稿及其中文导读。下方 PDF 由本次提供的 LaTeX 稿件编译，研究内容、作者顺序、实验数值和七幅原始配图均保留。本页不表示论文已被期刊录用或正式发表。</p>
+</blockquote>
+
+<h2 id="论文信息">论文信息</h2>
+
+<p><strong>英文题目：</strong> MLOW-Transformer for High-Energy Proton Flux Forecasting in Space Weather Time Series</p>
+
+<p><strong>作者：</strong> Jinrong Guo, Zhiguo Wang, Zihao Shi, Laikai Shi, Xinbo Ma, Tingyi Hou, Mingwei Zhang</p>
+
+<p><strong>单位：</strong> School of Mathematics and Statistics, Xi’an Jiaotong University, Xi’an, China</p>
+
+<p><a href="/assets/papers/mlow-transformer-proton-flux/manuscript.pdf" target="_blank" rel="noopener">在新窗口阅读全文 PDF ↗</a> &nbsp;·&nbsp; <a href="/assets/papers/mlow-transformer-proton-flux/manuscript.pdf" download="MLOW-Transformer-Proton-Flux-Manuscript.pdf">下载论文 PDF ↓</a></p>
+
+<h2 id="研究的问题">研究的问题</h2>
+
+<p>高能质子通量是描述空间辐射环境的重要指标。它在多数时段保持较低水平，但在少数扰动事件中会迅速增大。这种非平稳性、长尾分布与突发峰值，使模型既要拟合日常变化，又要尽可能捕捉少见的强事件。</p>
+
+<p>原稿使用太阳风速度、Kp 指数、电子通量、低能质子通量和高能质子通量五个变量，以小时为时间分辨率，构造“过去 12 小时 → 未来 1 小时”的预测任务。训练集、验证集和测试集按时间顺序以 70%、15% 和 15% 划分。</p>
+
+<h2 id="方法思路">方法思路</h2>
+
+<p>MLOW-Transformer 先通过低秩频域分解，将序列表示为均值背景、主要频率分量和残差，再使用 Transformer 学习分解后序列的时间依赖关系。论文将这一模型与 LSTM、标准 Transformer 进行比较，并将连续的质子通量预测映射为无预警、黄色、橙色和红色四个等级。</p>
+
+<p>可以直观地理解为：先把复杂曲线中的背景与主要波动结构分开，再让预测模型学习它们如何随时间变化。</p>
+
+<h2 id="原稿报告的结果">原稿报告的结果</h2>
+
+<p>以下数值直接摘录自手稿，预测误差指标在对数空间中计算。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">模型</th>
+      <th style="text-align: right">决定系数 R²</th>
+      <th style="text-align: right">RMSE</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">LSTM</td>
+      <td style="text-align: right">0.9803</td>
+      <td style="text-align: right">0.0924</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Transformer</td>
+      <td style="text-align: right">0.9785</td>
+      <td style="text-align: right">0.0965</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">MLOW-Transformer</td>
+      <td style="text-align: right">0.9841</td>
+      <td style="text-align: right">0.0829</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>原稿报告，MLOW-Transformer 在三种模型中取得最高的 R² 和最低的 RMSE。基于预测结果构建的预警方案，其漏警率为 4.83%，低估率为 8.56%，误警率为 8.64%。各指标的具体定义见论文正文。</p>
+
+<h2 id="仍需改进的地方">仍需改进的地方</h2>
+
+<p>手稿也指出，部分强质子增强事件的峰值仍被低估，极端红色预警的预测仍有困难。后续方向包括引入太阳耀斑、日冕物质抛射等多源观测，以及改进极端事件加权和预警等级优化。</p>
+
+<h2 id="在线阅读全文">在线阅读全文</h2>
+
+<p>PDF 保留完整英文正文、公式、七幅原始配图及参考文献。手机或部分浏览器如未显示内嵌阅读器，可使用上方的“在新窗口阅读全文 PDF”链接。</p>
+
+<object data="/assets/papers/mlow-transformer-proton-flux/manuscript.pdf" type="application/pdf" width="100%" height="850" aria-label="MLOW-Transformer 论文手稿 PDF" style="display:block;width:100%;border:1px solid #e1e5eb;border-radius:10px;">
+  <p>当前浏览器未显示 PDF 阅读器，请<a href="/assets/papers/mlow-transformer-proton-flux/manuscript.pdf">点击打开完整论文</a>。</p>
+</object>]]></content><author><name>侯廷一</name></author><category term="科研记录" /><category term="时间序列预测" /><category term="Transformer" /><category term="空间天气" /><summary type="html"><![CDATA[将低秩频域分解与 Transformer 结合，利用过去 12 小时的多变量空间天气观测，预测未来 1 小时的高能质子通量。]]></summary></entry><entry><title type="html">My first C project: Blush pink Heartbeat</title><link href="https://htyst.github.io/2025/03/03/heart.html" rel="alternate" type="text/html" title="My first C project: Blush pink Heartbeat" /><published>2025-03-03T00:00:00+00:00</published><updated>2025-03-03T00:00:00+00:00</updated><id>https://htyst.github.io/2025/03/03/heart</id><content type="html" xml:base="https://htyst.github.io/2025/03/03/heart.html"><![CDATA[<h2 id="1-header-files-and-global-constants">1. Header Files and Global Constants</h2>
+
+<ul>
+  <li><strong>Header File Inclusions</strong>
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">#include &lt;easyx.h&gt;</code>: This includes the EasyX graphics library for drawing graphics.</li>
+      <li><code class="language-plaintext highlighter-rouge">#include &lt;stdio.h&gt;</code>: Standard input/output library.</li>
+      <li><code class="language-plaintext highlighter-rouge">#include &lt;math.h&gt;</code>: Provides mathematical functions (such as sin, cos, pow, sqrt).</li>
+      <li><code class="language-plaintext highlighter-rouge">#include &lt;stdlib.h&gt;</code>: Provides functions for random number generation (like rand and srand).</li>
+      <li><code class="language-plaintext highlighter-rouge">#include &lt;time.h&gt;</code>: Provides time functions to seed the random number generator.</li>
+    </ul>
+  </li>
+  <li><strong>Global Constants</strong>
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">const int xScreen = 1200;</code> and <code class="language-plaintext highlighter-rouge">const int yScreen = 800;</code> define the window width and height, respectively.</li>
+      <li>Mathematical constants:
+        <ul>
+          <li><code class="language-plaintext highlighter-rouge">PI</code> is used for angle calculations.</li>
+          <li><code class="language-plaintext highlighter-rouge">e</code> is used in exponential calculations (for computing probabilities later).</li>
+        </ul>
+      </li>
+      <li><code class="language-plaintext highlighter-rouge">averag_distance</code> sets the minimum distance between small circles to avoid overlapping too closely.</li>
+      <li><code class="language-plaintext highlighter-rouge">quantity</code> defines the number of particles (or original points) to be generated.</li>
+      <li><code class="language-plaintext highlighter-rouge">circles</code> defines the number of small circles (used later for expanding to more particles).</li>
+      <li><code class="language-plaintext highlighter-rouge">frames</code> defines the number of animation frames rendered to images (ensuring a high enough frame rate for smooth animation).</li>
+    </ul>
+  </li>
+</ul>
+
+<hr />
+
+<h2 id="2-data-structure-and-color-array">2. Data Structure and Color Array</h2>
+
+<ul>
+  <li><strong>Structure <code class="language-plaintext highlighter-rouge">Ponit</code></strong>
+ This structure includes three members:
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">double x, y;</code> – representing the 2D coordinates.</li>
+      <li><code class="language-plaintext highlighter-rouge">COLORREF color;</code> – used to store the color, set by the RGB macro in EasyX.</li>
+    </ul>
+  </li>
+  <li><strong>Color Array <code class="language-plaintext highlighter-rouge">colors</code></strong>
+ This array holds 7 different colors (in RGB format) with comments describing each color’s effect (for example, “ultra-light pink” for highlights, “cherry blossom pink,” etc.).
+    <ul>
+      <li>These colors are later used when drawing the particles—either chosen randomly or under certain conditions.</li>
+    </ul>
+  </li>
+</ul>
+
+<hr />
+
+<h2 id="3-coordinate-conversion-functions">3. Coordinate Conversion Functions</h2>
+
+<ul>
+  <li>
+    <p><strong>screen_x(double x)</strong>
+ Converts the mathematical x-coordinate to the screen coordinate by shifting the origin horizontally to the center:</p>
+
+    <div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">x</span> <span class="o">+=</span> <span class="n">xScreen</span> <span class="o">/</span> <span class="mi">2</span><span class="p">;</span>
+<span class="k">return</span> <span class="n">x</span><span class="p">;</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p><strong>screen_y(double y)</strong>
+ Converts the mathematical y-coordinate to the screen coordinate by inverting the y-axis (since in the mathematical coordinate system the y-axis goes up, but in screen coordinates, it goes down) and shifting the origin vertically to the center:</p>
+
+    <div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">y</span> <span class="o">=</span> <span class="n">yScreen</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">y</span><span class="p">;</span>
+<span class="k">return</span> <span class="n">y</span><span class="p">;</span>
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+<hr />
+
+<h2 id="4-random-number-generator-function">4. Random Number Generator Function</h2>
+
+<ul>
+  <li>createRandom(int x1, int x2)
+    <ul>
+      <li>Generates a random integer within the range <code class="language-plaintext highlighter-rouge">[x1, x2]</code>.</li>
+      <li>If <code class="language-plaintext highlighter-rouge">x2</code> is greater than <code class="language-plaintext highlighter-rouge">x1</code>, it returns <code class="language-plaintext highlighter-rouge">rand() % (x2 - x1 + 1) + x1</code>; otherwise, it simply returns <code class="language-plaintext highlighter-rouge">x1</code>.</li>
+      <li>This encapsulation ensures safe random number generation even if the parameters are equal.</li>
+    </ul>
+  </li>
+</ul>
+
+<hr />
+
+<h2 id="5-particle-data-generation-and-animation-frame-pre-rendering--create_date-function">5. Particle Data Generation and Animation Frame Pre-rendering – <code class="language-plaintext highlighter-rouge">create_date()</code> Function</h2>
+
+<p>This function is divided into two main stages:</p>
+
+<h3 id="51-generating-the-original-heart-curve-points-origin_ponits">5.1 Generating the Original Heart Curve Points (<code class="language-plaintext highlighter-rouge">origin_ponits</code>)</h3>
+
+<ul>
+  <li>
+    <p><strong>Curve Formula</strong>
+ The code uses a parametric equation to draw the heart shape:</p>
+
+    <div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">x2</span> <span class="o">=</span> <span class="mi">16</span> <span class="o">*</span> <span class="nf">pow</span><span class="p">(</span><span class="n">sin</span><span class="p">(</span><span class="n">radin</span><span class="p">),</span> <span class="mi">3</span><span class="p">);</span>
+<span class="n">y2</span> <span class="o">=</span> <span class="mi">13</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="n">radin</span><span class="p">)</span> <span class="o">-</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">radin</span><span class="p">)</span> <span class="o">-</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">cos</span><span class="p">(</span><span class="mi">3</span> <span class="o">*</span> <span class="n">radin</span><span class="p">)</span> <span class="o">-</span> <span class="n">cos</span><span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">radin</span><span class="p">)</span> <span class="o">+</span> <span class="mi">0</span><span class="p">.</span><span class="mi">5</span><span class="p">;</span>
+</code></pre></div>    </div>
+
+    <p>This is the famous heart curve formula, using a combination of trigonometric functions to generate the heart outline.</p>
+  </li>
+  <li>
+    <p><strong>Controlling the Spacing Between Points</strong></p>
+
+    <ul>
+      <li>The distance between the current point <code class="language-plaintext highlighter-rouge">(x2, y2)</code> and the previous point <code class="language-plaintext highlighter-rouge">(x1, y1)</code> is calculated using: distance=(x2−x1)2+(y2−y1)2\text{distance} = \sqrt{(x2 - x1)^2 + (y2 - y1)^2}</li>
+      <li>Only if <code class="language-plaintext highlighter-rouge">distance &gt; averag_distance</code> is the point saved to prevent overcrowding.</li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>Setting the Color</strong></p>
+
+    <ul>
+      <li>If <code class="language-plaintext highlighter-rouge">index &lt; quantity / 3</code>, the color is set to <code class="language-plaintext highlighter-rouge">colors[0]</code> (the ultra-light pink, used for highlights).</li>
+      <li>Otherwise, a random color from <code class="language-plaintext highlighter-rouge">colors[1]</code> to <code class="language-plaintext highlighter-rouge">colors[6]</code> is chosen.</li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>Storing the Point</strong></p>
+
+    <ul>
+      <li>The calculated point <code class="language-plaintext highlighter-rouge">(x2, y2)</code> is stored in the <code class="language-plaintext highlighter-rouge">origin_ponits</code> array, and the previous point is updated to the current one.</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="52-expanding-from-original-points-to-generate-numerous-particles-ponits">5.2 Expanding from Original Points to Generate Numerous Particles (<code class="language-plaintext highlighter-rouge">ponits</code>)</h3>
+
+<ul>
+  <li>
+    <p><strong>Loop Over <code class="language-plaintext highlighter-rouge">size</code></strong></p>
+
+    <ul>
+      <li>The loop variable <code class="language-plaintext highlighter-rouge">size</code> runs from <code class="language-plaintext highlighter-rouge">0.1</code> to <code class="language-plaintext highlighter-rouge">10</code> in steps of <code class="language-plaintext highlighter-rouge">0.08</code>, controlling the scaling of the heart curve. This produces a layered effect where the heart expands outward.</li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>Probability Control</strong></p>
+
+    <ul>
+      <li>
+        <p>A probability value</p>
+
+        <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>p
+</code></pre></div>        </div>
+
+        <p>is computed as:</p>
+
+        <div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">p</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">pow</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="mi">8</span> <span class="o">-</span> <span class="n">size</span> <span class="o">/</span> <span class="mi">2</span><span class="p">));</span>
+</code></pre></div>        </div>
+
+        <p>As</p>
+
+        <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>size
+</code></pre></div>        </div>
+
+        <p>increases, the probability changes, controlling the density of particles.</p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>Inner Loop Over Original Points</strong></p>
+
+    <ul>
+      <li>
+        <p>For each original point, the code checks if a new particle should be generated based on the probability:</p>
+
+        <div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">if</span> <span class="p">(</span><span class="n">p</span> <span class="o">&gt;</span> <span class="n">createRandom</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span> <span class="o">/</span> <span class="mi">100</span><span class="p">.</span><span class="mi">0</span><span class="p">)</span>
+</code></pre></div>        </div>
+      </li>
+      <li>
+        <p>If the condition is met, a new particle is created by scaling the original point by <code class="language-plaintext highlighter-rouge">size</code> and adding a slight random adjustment (<code class="language-plaintext highlighter-rouge">createRandom(-4,4)</code>), which makes the particle distribution appear more natural.</p>
+      </li>
+      <li>
+        <p>The particle’s color is randomly chosen from the available colors.</p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>Recording Total Number of Particles</strong></p>
+
+    <ul>
+      <li>The variable <code class="language-plaintext highlighter-rouge">index</code> is used to record the total number of particles generated and is later saved into <code class="language-plaintext highlighter-rouge">ponits_size</code> for use in rendering each frame.</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="53-pre-rendering-animation-frames">5.3 Pre-rendering Animation Frames</h3>
+
+<ul>
+  <li>
+    <p><strong>Loop Over Frames</strong></p>
+
+    <ul>
+      <li>
+        <p>The code creates each frame in a loop:</p>
+
+        <div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">for</span> <span class="p">(</span><span class="kt">int</span> <span class="n">f</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="n">f</span> <span class="o">&lt;</span> <span class="n">frames</span><span class="p">;</span> <span class="o">++</span><span class="n">f</span><span class="p">)</span>
+</code></pre></div>        </div>
+      </li>
+      <li>
+        <p>For each frame, an <code class="language-plaintext highlighter-rouge">IMAGE</code> object is created with dimensions <code class="language-plaintext highlighter-rouge">xScreen</code> by <code class="language-plaintext highlighter-rouge">yScreen</code>, and <code class="language-plaintext highlighter-rouge">SetWorkingImage(&amp;images[f])</code> is called to set the drawing target to this image instead of the screen.</p>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>Updating Particle Positions</strong></p>
+
+    <ul>
+      <li>
+        <p>For each particle, the current position</p>
+
+        <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>(x, y)
+</code></pre></div>        </div>
+
+        <p>is updated based on:</p>
+
+        <ul>
+          <li>
+            <p>Calculating the distance from the origin:</p>
+
+            <div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">double</span> <span class="n">dis</span> <span class="o">=</span> <span class="n">sqrt</span><span class="p">(</span><span class="n">pow</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="n">pow</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="mi">2</span><span class="p">));</span>
+</code></pre></div>            </div>
+          </li>
+          <li>
+            <p>Computing a “push” factor using:</p>
+
+            <div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">double</span> <span class="n">dis_in</span> <span class="o">=</span> <span class="mi">5</span> <span class="o">-</span> <span class="mi">0</span><span class="p">.</span><span class="mo">0000</span><span class="mi">9</span> <span class="o">*</span> <span class="n">dis</span> <span class="o">*</span> <span class="n">dis</span> <span class="o">+</span> <span class="mi">0</span><span class="p">.</span><span class="mi">35714</span> <span class="o">*</span> <span class="n">dis</span><span class="p">;</span>
+</code></pre></div>            </div>
+          </li>
+          <li>
+            <p>Determining the displacement in the x and y directions:</p>
+
+            <div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kt">double</span> <span class="n">x_dis</span> <span class="o">=</span> <span class="n">dis_in</span> <span class="o">*</span> <span class="n">x</span> <span class="o">/</span> <span class="n">dis</span> <span class="o">/</span> <span class="n">frames</span><span class="p">;</span>
+<span class="kt">double</span> <span class="n">y_dis</span> <span class="o">=</span> <span class="n">dis_in</span> <span class="o">*</span> <span class="n">y</span> <span class="o">/</span> <span class="n">dis</span> <span class="o">/</span> <span class="n">frames</span><span class="p">;</span>
+</code></pre></div>            </div>
+          </li>
+          <li>
+            <p>Adding a small random disturbance (<code class="language-plaintext highlighter-rouge">(rand() % 5 - 2) / 100.0</code>) to both x and y for irregular motion.</p>
+          </li>
+          <li>
+            <p>Updating the particle position with these calculated displacements.</p>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>Drawing the Particle</strong></p>
+
+    <ul>
+      <li>
+        <p>After updating, the code sets the fill color using</p>
+
+        <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>setfillcolor(ponits[index].color)
+</code></pre></div>        </div>
+
+        <p>and draws a solid circle (with radius 1) at the transformed screen coordinates:</p>
+
+        <div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">solidcircle</span><span class="p">(</span><span class="n">screen_x</span><span class="p">(</span><span class="n">ponits</span><span class="p">[</span><span class="n">index</span><span class="p">].</span><span class="n">x</span><span class="p">),</span> <span class="n">screen_y</span><span class="p">(</span><span class="n">ponits</span><span class="p">[</span><span class="n">index</span><span class="p">].</span><span class="n">y</span><span class="p">),</span> <span class="mi">1</span><span class="p">);</span>
+</code></pre></div>        </div>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>This process pre-renders 20 frames of the heart-particle animation, which will be played in the main loop.</p>
+
+<hr />
+
+<h2 id="6-main-function-main">6. Main Function (<code class="language-plaintext highlighter-rouge">main()</code>)</h2>
+
+<ul>
+  <li>
+    <p><strong>Initialization</strong></p>
+
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">srand(time(NULL));</code> seeds the random number generator with the current time to ensure different random effects on each run.</li>
+      <li><code class="language-plaintext highlighter-rouge">initgraph(xScreen, yScreen);</code> creates a graphics window of size 1200×800 using EasyX.</li>
+      <li><code class="language-plaintext highlighter-rouge">BeginBatchDraw();</code> enables double-buffered drawing to reduce flickering and ensure smooth animation.</li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>Calling the Pre-rendering Function</strong></p>
+
+    <ul>
+      <li>The function <code class="language-plaintext highlighter-rouge">create_date();</code> is called to generate the pre-rendered animation frames and particle data.</li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>Switching Drawing Target</strong></p>
+
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">SetWorkingImage();</code> resets the drawing target to the screen (the default drawing surface).</li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>Animation Control Variables</strong></p>
+
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">int f = 0;</code> tracks the current frame index.</li>
+      <li>Boolean variables <code class="language-plaintext highlighter-rouge">extend</code> and <code class="language-plaintext highlighter-rouge">shrink</code> are used to control the forward and reverse playback of the frame sequence, creating a back-and-forth animation loop.</li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>Main Animation Loop</strong></p>
+
+    <ul>
+      <li>
+        <p>Fading (Residual) Effect</p>
+
+        <p>:</p>
+
+        <ul>
+          <li>
+            <p>At the start of each loop iteration, a semi-transparent black rectangle is drawn over the entire window using:</p>
+
+            <div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">setfillcolor</span><span class="p">(</span><span class="mh">0x10000000</span><span class="p">);</span>  <span class="c1">// ARGB format: low transparency black</span>
+<span class="n">solidrectangle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">xScreen</span><span class="p">,</span> <span class="n">yScreen</span><span class="p">);</span>
+</code></pre></div>            </div>
+
+            <p>This creates a fading trail effect as the previous frame gradually disappears.</p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Drawing the Current Frame</p>
+
+        <p>:</p>
+
+        <ul>
+          <li>
+            <p>The current pre-rendered image is drawn onto the screen with:</p>
+
+            <div class="language-c highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">putimage</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">&amp;</span><span class="n">images</span><span class="p">[</span><span class="n">f</span><span class="p">]);</span>
+</code></pre></div>            </div>
+          </li>
+          <li>
+            <p><code class="language-plaintext highlighter-rouge">FlushBatchDraw();</code> refreshes the double-buffered drawing so that the new frame appears on the screen.</p>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Updating the Frame Index</p>
+
+        <p>:</p>
+
+        <ul>
+          <li>If <code class="language-plaintext highlighter-rouge">extend</code> is true, the frame index <code class="language-plaintext highlighter-rouge">f</code> increases until it reaches the last frame (<code class="language-plaintext highlighter-rouge">f == 19</code>), at which point <code class="language-plaintext highlighter-rouge">shrink</code> is set to true and the animation reverses.</li>
+          <li>If in reverse mode (<code class="language-plaintext highlighter-rouge">extend</code> is false), the frame index decreases until it reaches the first frame (<code class="language-plaintext highlighter-rouge">f == 0</code>), then it switches back to forward mode.</li>
+          <li><code class="language-plaintext highlighter-rouge">Sleep(30);</code> or <code class="language-plaintext highlighter-rouge">Sleep(20);</code> is called to control the animation speed.</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<hr />
+
+<h2 id="7-easyx-function-calls">7. EasyX Function Calls</h2>
+
+<p>Below are explanations for key EasyX functions used:</p>
+
+<ul>
+  <li><strong>initgraph(width, height)</strong>
+    <ul>
+      <li>Creates a drawing window with the specified width and height. For example, <code class="language-plaintext highlighter-rouge">initgraph(xScreen, yScreen);</code> creates a window of size 1200×800.</li>
+    </ul>
+  </li>
+  <li><strong>BeginBatchDraw() and FlushBatchDraw()</strong>
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">BeginBatchDraw()</code> starts the double-buffered drawing mode, so that drawing is done off-screen.</li>
+      <li><code class="language-plaintext highlighter-rouge">FlushBatchDraw()</code> pushes the off-screen buffer to the display, reducing flicker and ensuring smooth animation.</li>
+    </ul>
+  </li>
+  <li><strong>SetWorkingImage() / SetWorkingImage(&amp;image)</strong>
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">SetWorkingImage(&amp;images[f])</code> sets the drawing target to a memory image (one of the pre-rendered frames).</li>
+      <li>Calling <code class="language-plaintext highlighter-rouge">SetWorkingImage()</code> with no arguments resets the target back to the default screen.</li>
+    </ul>
+  </li>
+  <li><strong>setfillcolor(color)</strong>
+    <ul>
+      <li>Sets the current fill color for drawing. Subsequent drawing functions (like <code class="language-plaintext highlighter-rouge">solidcircle</code> or <code class="language-plaintext highlighter-rouge">solidrectangle</code>) will use this color.</li>
+    </ul>
+  </li>
+  <li><strong>solidcircle(x, y, radius)</strong>
+    <ul>
+      <li>Draws a solid circle at the specified <code class="language-plaintext highlighter-rouge">(x, y)</code> location with the given radius.</li>
+      <li>The coordinates are transformed using <code class="language-plaintext highlighter-rouge">screen_x</code> and <code class="language-plaintext highlighter-rouge">screen_y</code> to map mathematical coordinates to screen positions.</li>
+    </ul>
+  </li>
+  <li><strong>solidrectangle(x1, y1, x2, y2)</strong>
+    <ul>
+      <li>Draws a filled rectangle with the top-left corner at <code class="language-plaintext highlighter-rouge">(x1, y1)</code> and the bottom-right corner at <code class="language-plaintext highlighter-rouge">(x2, y2)</code>.</li>
+      <li>In the animation loop, it is used to create a fading overlay effect.</li>
+    </ul>
+  </li>
+  <li><strong>putimage(x, y, &amp;image)</strong>
+    <ul>
+      <li>Draws the pre-rendered image (one of the animation frames) at the specified position in the window.</li>
+    </ul>
+  </li>
+  <li><strong>Sleep(milliseconds)</strong>
+    <ul>
+      <li>Pauses the execution for the specified number of milliseconds, which controls the speed of the animation.</li>
+    </ul>
+  </li>
+</ul>
+
+<hr />
+
+<h2 id="8-summary">8. Summary</h2>
+
+<p>In summary, this code implements a heart-shaped particle animation using the EasyX graphics library in C:</p>
+
+<ul>
+  <li><strong>Step 1</strong>: It calculates original points on a heart curve using a mathematical formula.</li>
+  <li><strong>Step 2</strong>: It expands these points to generate numerous particles with random perturbations and scaling, creating a layered, diffused effect.</li>
+  <li><strong>Step 3</strong>: It pre-renders 20 frames of the animation by updating particle positions and drawing them to off-screen images.</li>
+  <li><strong>Step 4</strong>: In the main loop, it displays the frames in sequence with a residual fading effect, producing a smooth back-and-forth animation.</li>
+</ul>]]></content><author><name>侯廷一</name></author><category term="C语言" /><category term="EasyX" /><category term="编程项目" /><summary type="html"><![CDATA[1. Header Files and Global Constants Header File Inclusions #include &lt;easyx.h&gt;: This includes the EasyX graphics library for drawing graphics. #include &lt;stdio.h&gt;: Standard input/output library. #include &lt;math.h&gt;: Provides mathematical functions (such as sin, cos, pow, sqrt). #include &lt;stdlib.h&gt;: Provides functions for random number generation (like rand and srand). #include &lt;time.h&gt;: Provides time functions to seed the random number generator. Global Constants const int xScreen = 1200; and const int yScreen = 800; define the window width and height, respectively. Mathematical constants: PI is used for angle calculations. e is used in exponential calculations (for computing probabilities later). averag_distance sets the minimum distance between small circles to avoid overlapping too closely. quantity defines the number of particles (or original points) to be generated. circles defines the number of small circles (used later for expanding to more particles). frames defines the number of animation frames rendered to images (ensuring a high enough frame rate for smooth animation). 2. Data Structure and Color Array Structure Ponit This structure includes three members: double x, y; – representing the 2D coordinates. COLORREF color; – used to store the color, set by the RGB macro in EasyX. Color Array colors This array holds 7 different colors (in RGB format) with comments describing each color’s effect (for example, “ultra-light pink” for highlights, “cherry blossom pink,” etc.). These colors are later used when drawing the particles—either chosen randomly or under certain conditions. 3. Coordinate Conversion Functions screen_x(double x) Converts the mathematical x-coordinate to the screen coordinate by shifting the origin horizontally to the center: x += xScreen / 2; return x; screen_y(double y) Converts the mathematical y-coordinate to the screen coordinate by inverting the y-axis (since in the mathematical coordinate system the y-axis goes up, but in screen coordinates, it goes down) and shifting the origin vertically to the center: y = yScreen / 2 - y; return y; 4. Random Number Generator Function createRandom(int x1, int x2) Generates a random integer within the range [x1, x2]. If x2 is greater than x1, it returns rand() % (x2 - x1 + 1) + x1; otherwise, it simply returns x1. This encapsulation ensures safe random number generation even if the parameters are equal. 5. Particle Data Generation and Animation Frame Pre-rendering – create_date() Function This function is divided into two main stages: 5.1 Generating the Original Heart Curve Points (origin_ponits) Curve Formula The code uses a parametric equation to draw the heart shape: x2 = 16 * pow(sin(radin), 3); y2 = 13 * cos(radin) - 5 * cos(2 * radin) - 2 * cos(3 * radin) - cos(4 * radin) + 0.5; This is the famous heart curve formula, using a combination of trigonometric functions to generate the heart outline. Controlling the Spacing Between Points The distance between the current point (x2, y2) and the previous point (x1, y1) is calculated using: distance=(x2−x1)2+(y2−y1)2\text{distance} = \sqrt{(x2 - x1)^2 + (y2 - y1)^2} Only if distance &gt; averag_distance is the point saved to prevent overcrowding. Setting the Color If index &lt; quantity / 3, the color is set to colors[0] (the ultra-light pink, used for highlights). Otherwise, a random color from colors[1] to colors[6] is chosen. Storing the Point The calculated point (x2, y2) is stored in the origin_ponits array, and the previous point is updated to the current one. 5.2 Expanding from Original Points to Generate Numerous Particles (ponits) Loop Over size The loop variable size runs from 0.1 to 10 in steps of 0.08, controlling the scaling of the heart curve. This produces a layered effect where the heart expands outward. Probability Control A probability value p is computed as: p = 1 / (1 + pow(e, 8 - size / 2)); As size increases, the probability changes, controlling the density of particles. Inner Loop Over Original Points For each original point, the code checks if a new particle should be generated based on the probability: if (p &gt; createRandom(0, 100) / 100.0) If the condition is met, a new particle is created by scaling the original point by size and adding a slight random adjustment (createRandom(-4,4)), which makes the particle distribution appear more natural. The particle’s color is randomly chosen from the available colors. Recording Total Number of Particles The variable index is used to record the total number of particles generated and is later saved into ponits_size for use in rendering each frame. 5.3 Pre-rendering Animation Frames Loop Over Frames The code creates each frame in a loop: for (int f = 0; f &lt; frames; ++f) For each frame, an IMAGE object is created with dimensions xScreen by yScreen, and SetWorkingImage(&amp;images[f]) is called to set the drawing target to this image instead of the screen. Updating Particle Positions For each particle, the current position (x, y) is updated based on: Calculating the distance from the origin: double dis = sqrt(pow(x, 2) + pow(y, 2)); Computing a “push” factor using: double dis_in = 5 - 0.00009 * dis * dis + 0.35714 * dis; Determining the displacement in the x and y directions: double x_dis = dis_in * x / dis / frames; double y_dis = dis_in * y / dis / frames; Adding a small random disturbance ((rand() % 5 - 2) / 100.0) to both x and y for irregular motion. Updating the particle position with these calculated displacements. Drawing the Particle After updating, the code sets the fill color using setfillcolor(ponits[index].color) and draws a solid circle (with radius 1) at the transformed screen coordinates: solidcircle(screen_x(ponits[index].x), screen_y(ponits[index].y), 1); This process pre-renders 20 frames of the heart-particle animation, which will be played in the main loop. 6. Main Function (main()) Initialization srand(time(NULL)); seeds the random number generator with the current time to ensure different random effects on each run. initgraph(xScreen, yScreen); creates a graphics window of size 1200×800 using EasyX. BeginBatchDraw(); enables double-buffered drawing to reduce flickering and ensure smooth animation. Calling the Pre-rendering Function The function create_date(); is called to generate the pre-rendered animation frames and particle data. Switching Drawing Target SetWorkingImage(); resets the drawing target to the screen (the default drawing surface). Animation Control Variables int f = 0; tracks the current frame index. Boolean variables extend and shrink are used to control the forward and reverse playback of the frame sequence, creating a back-and-forth animation loop. Main Animation Loop Fading (Residual) Effect : At the start of each loop iteration, a semi-transparent black rectangle is drawn over the entire window using: setfillcolor(0x10000000); // ARGB format: low transparency black solidrectangle(0, 0, xScreen, yScreen); This creates a fading trail effect as the previous frame gradually disappears. Drawing the Current Frame : The current pre-rendered image is drawn onto the screen with: putimage(0, 0, &amp;images[f]); FlushBatchDraw(); refreshes the double-buffered drawing so that the new frame appears on the screen. Updating the Frame Index : If extend is true, the frame index f increases until it reaches the last frame (f == 19), at which point shrink is set to true and the animation reverses. If in reverse mode (extend is false), the frame index decreases until it reaches the first frame (f == 0), then it switches back to forward mode. Sleep(30); or Sleep(20); is called to control the animation speed. 7. EasyX Function Calls Below are explanations for key EasyX functions used: initgraph(width, height) Creates a drawing window with the specified width and height. For example, initgraph(xScreen, yScreen); creates a window of size 1200×800. BeginBatchDraw() and FlushBatchDraw() BeginBatchDraw() starts the double-buffered drawing mode, so that drawing is done off-screen. FlushBatchDraw() pushes the off-screen buffer to the display, reducing flicker and ensuring smooth animation. SetWorkingImage() / SetWorkingImage(&amp;image) SetWorkingImage(&amp;images[f]) sets the drawing target to a memory image (one of the pre-rendered frames). Calling SetWorkingImage() with no arguments resets the target back to the default screen. setfillcolor(color) Sets the current fill color for drawing. Subsequent drawing functions (like solidcircle or solidrectangle) will use this color. solidcircle(x, y, radius) Draws a solid circle at the specified (x, y) location with the given radius. The coordinates are transformed using screen_x and screen_y to map mathematical coordinates to screen positions. solidrectangle(x1, y1, x2, y2) Draws a filled rectangle with the top-left corner at (x1, y1) and the bottom-right corner at (x2, y2). In the animation loop, it is used to create a fading overlay effect. putimage(x, y, &amp;image) Draws the pre-rendered image (one of the animation frames) at the specified position in the window. Sleep(milliseconds) Pauses the execution for the specified number of milliseconds, which controls the speed of the animation. 8. Summary In summary, this code implements a heart-shaped particle animation using the EasyX graphics library in C: Step 1: It calculates original points on a heart curve using a mathematical formula. Step 2: It expands these points to generate numerous particles with random perturbations and scaling, creating a layered, diffused effect. Step 3: It pre-renders 20 frames of the animation by updating particle positions and drawing them to off-screen images. Step 4: In the main loop, it displays the frames in sequence with a residual fading effect, producing a smooth back-and-forth animation.]]></summary></entry><entry><title type="html">Start</title><link href="https://htyst.github.io/2025/03/01/Start.html" rel="alternate" type="text/html" title="Start" /><published>2025-03-01T00:00:00+00:00</published><updated>2025-03-01T00:00:00+00:00</updated><id>https://htyst.github.io/2025/03/01/Start</id><content type="html" xml:base="https://htyst.github.io/2025/03/01/Start.html"><![CDATA[<h5 id="prolusion">Prolusion</h5>
+<ul>
+  <li>At the beginning of my blog ,I would like to briefly describe its use.</li>
+  <li>This blog is used to keep track of my self-taught computer projects.</li>
+</ul>]]></content><author><name>侯廷一</name></author><category term="博客" /><category term="随笔" /><summary type="html"><![CDATA[Prolusion At the beginning of my blog ,I would like to briefly describe its use. This blog is used to keep track of my self-taught computer projects.]]></summary></entry></feed>

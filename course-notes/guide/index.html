@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>迁移指南 · 石头知识库 · Stonespace</title>
+  <meta name="description" content="把华为备忘录与课堂 PDF 资料整理为可检索、可长期保存的 Markdown 个人知识库指南。">
+  <link rel="canonical" href="https://htyst.github.io/course-notes/guide/">
+  <link rel="stylesheet" href="/assets/css/course-kb.css">
+</head>
+<body id="top">
+  <div class="kb-progress" aria-hidden="true"></div>
+  <header class="kb-header">
+  <nav class="kb-nav" aria-label="知识库导航">
+    <a class="kb-brand" href="/course-notes/">
+      <span class="kb-seal" aria-hidden="true">石</span>
+      <span class="kb-brand-text">
+        <span class="kb-brand-zh">石头知识库</span>
+        <span class="kb-brand-en">STONE KB</span>
+      </span>
+    </a>
+    <button type="button" class="kb-menu-btn" aria-label="展开导航" aria-expanded="false" onclick="var n=document.getElementById('kb-nav-links');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);">☰</button>
+    <div class="kb-links" id="kb-nav-links">
+      <a href="/">返回个人主页 ↗</a>
+      <a href="/course-notes/" >首页</a>
+      <a href="/course-notes/guide/" class="active">迁移指南</a>
+      <a href="https://stone-course-notes.adored-wood-6333.chatgpt.site/import" target="_blank" rel="noopener">导入工作台 ↗</a>
+      <a href="/course-notes/notes/" >笔记库</a>
+      <a class="kb-nav-cta" href="https://stone-course-notes.adored-wood-6333.chatgpt.site/signin-with-chatgpt?return_to=%2Fimport" target="_blank" rel="noopener">管理登录</a>
+    </div>
+  </nav>
+</header>
+
+
+  <main class="kb-wrap">
+    <div class="kb-page-head">
+      <div class="kb-eyebrow">MIGRATION PLAYBOOK</div>
+      <h1>从手机备忘录到个人知识库</h1>
+      <p>梳理六条常见导出路线、Markdown 清洗规范，以及公开课程笔记与私人日记的边界策略。</p>
+    </div>
+
+    <div class="kb-read-layout">
+      <article class="kb-prose">
+        <h2 id="routes">一、六条迁移路线对比</h2>
+        <p>手机里的零散备忘录与整本课程 PDF 各有适合的迁移方式，可按条目数量和是否含数学公式选择：</p>
+        <table>
+          <thead>
+            <tr>
+              <th>路线</th>
+              <th>批量能力</th>
+              <th>适用场景</th>
+              <th>注意点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>01 · 分享为纯文本</td><td>单条</td><td>短笔记、灵感碎片</td><td>会丢失图片与手写公式</td></tr>
+            <tr><td>02 · PDF / 长图 + OCR</td><td>单条 / 整本</td><td>手写推导、扫描讲义</td><td>大 PDF 建议外链或 Releases 托管</td></tr>
+            <tr><td>03 · 华为云空间网页版</td><td>可批量</td><td>电脑端集中整理多条文字</td><td>需先开启手机云同步</td></tr>
+            <tr><td>04 · 逐条精修重排</td><td>单条</td><td>考前复盘、核心课程总结</td><td>最耗时但知识留存率最高</td></tr>
+            <tr><td>05 · 整机备份提库</td><td>可批量</td><td>一次性导出上百条历史记录</td><td>需用脚本清洗旧格式与换行</td></tr>
+            <tr><td>06 · 中转笔记软件</td><td>可批量</td><td>先导入 Obsidian 再同步 Git</td><td>天然适合双向链接与本地备份</td></tr>
+          </tbody>
+        </table>
+
+        <h2 id="markdown">二、Markdown 归档规范</h2>
+        <p>在私有源仓库 <code>stonespace-src</code> 中新增一门课程笔记，只需两步：在 <code>_data/course_notes.json</code> 添加一条索引元数据，并在 <code>course-notes/</code> 下新建对应 <code>.md</code> 文件：</p>
+        <pre><code>---
+layout: course-note
+title: 数值分析
+course_slug: numerical-analysis
+permalink: /course-notes/numerical-analysis/
+---
+
+&lt;p class="entry-paragraph"&gt;插值、数值积分与线性方程组迭代法核心推导。&lt;/p&gt;</code></pre>
+
+        <h2 id="pdf">三、大体积课程 PDF 的存放建议</h2>
+        <p class="entry-paragraph">单份超过 20 MB 的课程扫描件（例如 87.3 MB 的《数据结构与算法.pdf》）不建议直接提交到 Git 仓库历史中，以免拖慢克隆和构建速度。推荐放在 GitHub Releases（单文件支持最大 2 GB）或对象存储，正文页面只放摘要、目录与一键打开/下载入口。</p>
+
+        <h2 id="privacy">四、公开笔记与私人随笔的边界</h2>
+        <p class="entry-paragraph"><code>/course-notes/</code> 保持完全公开，便于自己随时查阅、也方便导师与同学交流参考；而更私密的成长日记集中在 <code>/stone-words/</code>，由构建期 AES-256-GCM 静态加密保护，两者互不干扰。</p>
+      </article>
+
+      <aside class="kb-aside" aria-label="指南目录">
+        <p class="kb-aside-title">ON THIS PAGE</p>
+        <a href="#routes">一、六条迁移路线对比</a>
+        <a href="#markdown">二、Markdown 归档规范</a>
+        <a href="#pdf">三、大体积 PDF 存放建议</a>
+        <a href="#privacy">四、公开与私人边界</a>
+        <p class="kb-aside-title" style="margin-top:22px">QUICK LINKS</p>
+        <a href="/course-notes/notes/">进入笔记库 →</a>
+        <a href="https://stone-course-notes.adored-wood-6333.chatgpt.site/import" target="_blank" rel="noopener">原在线导入工作台 ↗</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="kb-footer">
+  <div class="kb-wrap">
+    <div class="kb-foot-grid">
+      <div>
+        <div class="kb-foot-quote">笔记的价值，在于被再次打开。</div>
+        <div class="kb-badges">
+          <span>本地优先</span>
+          <span>Markdown 归档</span>
+          <span>可全文检索</span>
+          <span>可再导出</span>
+        </div>
+      </div>
+      <div class="kb-foot-col">
+        <h4>迁移指南</h4>
+        <a href="/course-notes/guide/">完整迁移手册</a>
+        <a href="/course-notes/guide/#routes">六条迁移路线对比</a>
+        <a href="/course-notes/guide/#markdown">Markdown 清洗规范</a>
+        <a href="/course-notes/guide/#privacy">隐私与公开边界</a>
+      </div>
+      <div class="kb-foot-col">
+        <h4>工具与入口</h4>
+        <a href="/course-notes/notes/">浏览全部笔记库</a>
+        <a href="https://stone-course-notes.adored-wood-6333.chatgpt.site/import" target="_blank" rel="noopener">原在线导入工作台 ↗</a>
+        <a href="/stone-words/">石头的话（加密志）</a>
+        <a href="/">← 返回 Stonespace 首页</a>
+      </div>
+    </div>
+    <div class="kb-foot-bottom">
+      <span>© 2026 侯廷一 · Stonespace · 石头知识库</span>
+      <span>正文统一归档为 Markdown 与课程 PDF 原件</span>
+    </div>
+  </div>
+</footer>
+
+  <script>function p(){var m=document.documentElement.scrollHeight-innerHeight;var e=document.querySelector('.kb-progress');if(e)e.style.width=(m>0?Math.min(100,scrollY/m*100):0)+'%'}addEventListener('scroll',p,{passive:true});addEventListener('resize',p);p();</script>
+</body>
+</html>

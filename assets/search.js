@@ -1,0 +1,1 @@
+window.TEXT_SEARCH_DATA={'posts':[{'title':"Start",'url':"/2025/03/01/Start.html"},{'title':"My first C project: Blush pink Heartbeat",'url':"/2025/03/03/heart.html"},{'title':"MLOW-Transformer：空间天气中的高能质子通量预测",'url':"/posts/mlow-transformer-proton-flux/"}]};
